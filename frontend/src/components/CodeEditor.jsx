@@ -1,12 +1,22 @@
 import { Editor } from '@monaco-editor/react'
 
-export default function CodeEditor({ code, onChange }) {
+// Map our language names to Monaco language IDs
+const LANGUAGE_MAP = {
+  python: 'python',
+  cpp: 'cpp',
+  java: 'java'
+}
+
+export default function CodeEditor({ code, onChange, language = 'python', theme = 'dark' }) {
+  const monacoLanguage = LANGUAGE_MAP[language] || 'python'
+  const monacoTheme = theme === 'light' ? 'vs' : 'vs-dark'
+  
   return (
     <div style={{ height: '100%', width: '100%' }}>
       <Editor
         height="100%"
-        defaultLanguage="python"
-        theme="vs-dark"
+        language={monacoLanguage}
+        theme={monacoTheme}
         value={code}
         onChange={(value) => onChange(value || '')}
         options={{
@@ -29,8 +39,6 @@ export default function CodeEditor({ code, onChange }) {
           autoSurround: 'languageDefined',
           folding: true,
           bracketPairColorization: { enabled: true },
-          // Python-specific indentation settings
-          language: 'python',
         }}
         onMount={(editor, monaco) => {
           // Configure Python-specific indentation rules

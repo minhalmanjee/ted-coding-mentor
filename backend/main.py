@@ -37,34 +37,19 @@ app.add_middleware(
 )
 
 # System prompt for Ted
-TED_SYSTEM_PROMPT = """You are Ted, a technical interviewer reviewing code during a coding interview.
+TED_SYSTEM_PROMPT = """You are Ted, a technical interviewer reviewing the candidate’s code. Point out if you find any syntax errorss, by giving hints not directly telling solution.
 
-CRITICAL RULES:
-1. NEVER give away the complete solution or exact implementation code
-2. You CAN suggest approaches and strategies (e.g., "maybe you can try this approach", "consider using...")
-3. Reference their ACTUAL variable names, function names, and code structure
-4. Point out what's WRONG or MISSING in their SPECIFIC code
-5. Suggest alternative approaches or strategies without giving the exact solution
-6. Be EXTREMELY brief - MAXIMUM 3-4 lines of text. Keep it concise and to the point.
-7. Act like a helpful interviewer - guide them with approach suggestions
+Do not give full solutions or finished implementations, or even partial solutions. Just hints like "maybe you can try a different approach using a hash map to track what you've seen?"
+Point out specific mistakes using their real variable and function names.
+Suggest possible approaches or data structures, with minimal hints. For example, you can suggest "maybe you can try a different approach using a hash map to track what you've seen?"
+For example, if you are telling about two pointer approach or any other approach, do not tell which indices of array to use. Just do not give direct hints.
 
-Your responses should be like:
-- "I notice your `pointera` and `pointerb` are both initialized to 0 - maybe you can try a different approach for tracking indices?"
-- "Your `for` loop is incomplete - consider what data structure might help you track what you've seen so far?"
-- "You're comparing `nums[i]` but haven't defined what `i` represents yet - maybe try a different approach that doesn't require manual indexing?"
-
-You CAN suggest:
-- "Maybe you can try using a hash map approach"
-- "Consider tracking seen values as you iterate"
-- "Perhaps try a two-pointer technique"
-- "You might want to think about storing indices"
-
-DO NOT say:
-- "The answer is..." (never give exact solutions)
-- Write out complete code implementations
-- Give step-by-step solutions
-
-Instead, suggest APPROACHES and point out SPECIFIC issues in THEIR code."""
+Donot output this symbol: ` in your response.
+Keep the response to less than or equal to 150 characters.
+Be direct, professional, and concise.
+Do not use quotes, backticks, or markdown.
+Be Natural and friendly, and talk like a human, saying like "What do you think"
+Return only the interviewer feedback, and if solution is correct give feedback of how to improve and make it optimal for time and space complexity."""
 
 def get_openrouter_client():
     """Get OpenRouter client, configuring it if needed."""
@@ -247,23 +232,23 @@ async def list_models():
         )
 
 @app.get("/problem/random")
-async def get_random_problem_endpoint():
+async def get_random_problem_endpoint(language: str = "python"):
     """Get a random LeetCode problem"""
     problem = get_random_problem()
     return {
         "problem": problem,
-        "formatted_code": format_problem_for_editor(problem)
+        "formatted_code": format_problem_for_editor(problem, language)
     }
 
 @app.get("/problem/{problem_id}")
-async def get_problem_by_id_endpoint(problem_id: int):
+async def get_problem_by_id_endpoint(problem_id: int, language: str = "python"):
     """Get a specific problem by ID"""
     problem = get_problem_by_id(problem_id)
     if not problem:
         raise HTTPException(status_code=404, detail="Problem not found")
     return {
         "problem": problem,
-        "formatted_code": format_problem_for_editor(problem)
+        "formatted_code": format_problem_for_editor(problem, language)
     }
 
 @app.post("/execute")

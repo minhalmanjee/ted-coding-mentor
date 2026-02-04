@@ -2,10 +2,11 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 /**
  * Fetches a random problem from the backend
+ * @param {string} language - The programming language (python, cpp, java)
  */
-export async function fetchRandomProblem() {
+export async function fetchRandomProblem(language = 'python') {
   try {
-    const response = await fetch(`${API_BASE_URL}/problem/random`)
+    const response = await fetch(`${API_BASE_URL}/problem/random?language=${language}`)
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`)
     }

@@ -12,10 +12,20 @@ function App() {
   const [feedback, setFeedback] = useState('')
   const [isLoadingFeedback, setIsLoadingFeedback] = useState(false)
   const [currentProblem, setCurrentProblem] = useState(null)
+  const [language, setLanguage] = useState(() => {
+    // Load from localStorage or default to 'python'
+    const saved = localStorage.getItem('ted_language')
+    return saved || 'python'
+  })
   const [outputMode, setOutputMode] = useState(() => {
     // Load from localStorage or default to 'both'
     const saved = localStorage.getItem('ted_output_mode')
     return saved || 'both' // 'both', 'audio', 'text'
+  })
+  const [theme, setTheme] = useState(() => {
+    // Load from localStorage or default to 'dark'
+    const saved = localStorage.getItem('ted_theme')
+    return saved || 'dark'
   })
   const abortControllerRef = useRef(null)
   const feedbackAbortControllerRef = useRef(null)
@@ -27,15 +37,45 @@ function App() {
     localStorage.setItem('ted_output_mode', outputMode)
   }, [outputMode])
 
+  // Save language to localStorage when it changes
+  useEffect(() => {
+    localStorage.setItem('ted_language', language)
+  }, [language])
+
+
+  // Initialize theme on mount
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+  }, [])
 
   // Fetch random problem on mount
   useEffect(() => {
     loadRandomProblem()
   }, [])
 
+  // Handle language change - reload boilerplate while preserving problem
+  const handleLanguageChange = async (newLanguage) => {
+    if (newLanguage === language) return
+    
+    setLanguage(newLanguage)
+    
+    // If we have a current problem, reload it with the new language
+    if (currentProblem) {
+      try {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/problem/${currentProblem.id}?language=${newLanguage}`)
+        if (response.ok) {
+          const data = await response.json()
+          setCode(data.formatted_code)
+        }
+      } catch (error) {
+        console.error('Error loading problem with new language:', error)
+      }
+    }
+  }
+
   const loadRandomProblem = async () => {
     try {
-      const data = await fetchRandomProblem()
+      const data = await fetchRandomProblem(language)
       setCurrentProblem(data.problem)
       setCode(data.formatted_code)
       setTestResults(null)
@@ -164,6 +204,8 @@ function App() {
 
     setIsLoading(true)
     setHint('')
+    // Clear feedback when starting hint inference
+    setFeedback('')
 
     // Create abort controller for cancellation
     abortControllerRef.current = new AbortController()
@@ -229,6 +271,8 @@ function App() {
     setIsRunning(true)
     setTestResults(null)
     setFeedback('')
+    // Clear hint when starting code execution
+    setHint('')
 
     try {
       const results = await executeCode(code, currentProblem.id)
@@ -278,7 +322,7 @@ function App() {
   }
 
   return (
-    <div className="app-container">
+    <div className="app-container" data-theme={theme}>
       <div className="editor-panel">
         {currentProblem && (
           <div className="problem-header">
@@ -286,6 +330,19 @@ function App() {
             <span className={`difficulty-badge ${currentProblem.difficulty.toLowerCase()}`}>
               {currentProblem.difficulty}
             </span>
+            <div className="language-selector">
+              <label htmlFor="language-select">Language:</label>
+              <select
+                id="language-select"
+                value={language}
+                onChange={(e) => handleLanguageChange(e.target.value)}
+                className="language-dropdown"
+              >
+                <option value="python">Python</option>
+                <option value="cpp">C++</option>
+                <option value="java">Java</option>
+              </select>
+            </div>
             <button onClick={loadRandomProblem} className="new-problem-btn">
               New Problem
             </button>
@@ -321,10 +378,33 @@ function App() {
                 <span className="radio-label">📝 Text</span>
               </label>
             </div>
+            <button 
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="theme-toggle-btn"
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            >
+              {theme === 'dark' ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="5"/>
+                  <line x1="12" y1="1" x2="12" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="23"/>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                  <line x1="1" y1="12" x2="3" y2="12"/>
+                  <line x1="21" y1="12" x2="23" y2="12"/>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+              )}
+            </button>
           </div>
         )}
         <div className="editor-wrapper">
-          <CodeEditor code={code} onChange={setCode} />
+          <CodeEditor code={code} onChange={setCode} language={language} theme={theme} />
         </div>
         
         {/* Test Results Display - Horizontal Bar */}
@@ -434,6 +514,19 @@ function App() {
                 <span>🔊 Ted is speaking...</span>
               )}
             </div>
+            <button 
+              className="feedback-popup-close"
+              onClick={() => {
+                setFeedback('')
+                window.speechSynthesis.cancel()
+              }}
+              title="Stop speaking"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
           </div>
         )}
 
@@ -480,6 +573,19 @@ function App() {
                   <span>🔊 Ted is speaking...</span>
                 )}
               </div>
+              <button 
+                className="hint-popup-close"
+                onClick={() => {
+                  setHint('')
+                  window.speechSynthesis.cancel()
+                }}
+                title="Stop speaking"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
             </div>
           )}
           
@@ -487,8 +593,8 @@ function App() {
           <button
             onClick={askTed}
             className={`floating-send-button ${isLoading ? 'stop' : 'send'}`}
-            disabled={!code || code.trim() === ''}
-            title={isLoading ? 'Stop inference' : 'Get hint from Ted'}
+            disabled={!code || code.trim() === '' || isLoadingFeedback}
+            title={isLoading ? 'Stop inference' : isLoadingFeedback ? 'Feedback inference running' : 'Get hint from Ted'}
           >
             {isLoading ? (
               <>
@@ -510,8 +616,8 @@ function App() {
           <button
             onClick={runCode}
             className={`floating-run-button ${isRunning ? 'running' : ''}`}
-            disabled={!code || code.trim() === '' || isRunning || !currentProblem}
-            title="Run code with test cases"
+            disabled={!code || code.trim() === '' || isRunning || !currentProblem || isLoading || isLoadingFeedback}
+            title={isLoading || isLoadingFeedback ? 'Inference running' : 'Run code with test cases'}
           >
             {isRunning ? (
               <>

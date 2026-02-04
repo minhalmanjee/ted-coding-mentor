@@ -31,7 +31,25 @@ You can return the answer in any order.""",
         ],
         "starter_code": """def twoSum(nums, target):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def twoSum(nums, target):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 2,
@@ -56,7 +74,25 @@ Given a string s, return true if it is a palindrome, or false otherwise.""",
         ],
         "starter_code": """def isPalindrome(s):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def isPalindrome(s):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    bool isPalindrome(string s) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public boolean isPalindrome(String s) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 3,
@@ -82,7 +118,25 @@ Return the maximum profit you can achieve from this transaction. If you cannot a
         ],
         "starter_code": """def maxProfit(prices):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def maxProfit(prices):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public int maxProfit(int[] prices) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 4,
@@ -105,7 +159,25 @@ Return the maximum profit you can achieve from this transaction. If you cannot a
         ],
         "starter_code": """def containsDuplicate(nums):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def containsDuplicate(nums):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 5,
@@ -132,7 +204,50 @@ Return the maximum profit you can achieve from this transaction. If you cannot a
 #         self.next = next
 def reverseList(head):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+def reverseList(head):
+    # Your code here
+    pass""",
+            "cpp": """/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* reverseList(ListNode* head) {
+        // Your code here
+        
+    }
+};""",
+            "java": """/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 6,
@@ -157,7 +272,25 @@ A subarray is a contiguous part of an array.""",
         ],
         "starter_code": """def maxSubArray(nums):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def maxSubArray(nums):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public int maxSubArray(int[] nums) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 7,
@@ -181,7 +314,25 @@ Each time you can either climb 1 or 2 steps. In how many distinct ways can you c
         ],
         "starter_code": """def climbStairs(n):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def climbStairs(n):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    int climbStairs(int n) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public int climbStairs(int n) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 8,
@@ -205,7 +356,25 @@ An Anagram is a word or phrase formed by rearranging the letters of a different 
         ],
         "starter_code": """def isAnagram(s, t):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def isAnagram(s, t):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public boolean isAnagram(String s, String t) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 9,
@@ -228,7 +397,25 @@ An Anagram is a word or phrase formed by rearranging the letters of a different 
         ],
         "starter_code": """def groupAnagrams(strs):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def groupAnagrams(strs):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
     {
         "id": 10,
@@ -252,7 +439,25 @@ If there is no common prefix, return an empty string "".""",
         ],
         "starter_code": """def longestCommonPrefix(strs):
     # Your code here
-    pass"""
+    pass""",
+        "starter_code_by_language": {
+            "python": """def longestCommonPrefix(strs):
+    # Your code here
+    pass""",
+            "cpp": """class Solution {
+public:
+    string longestCommonPrefix(vector<string>& strs) {
+        // Your code here
+        
+    }
+};""",
+            "java": """class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        // Your code here
+        
+    }
+}"""
+        }
     },
 ]
 
@@ -266,7 +471,11 @@ def get_problem_by_id(problem_id):
             return problem
     return None
 
-def format_problem_for_editor(problem):
+def format_problem_for_editor(problem, language="python"):
+    """
+    Format problem for editor with language-specific boilerplate.
+    language: "python", "cpp", or "java"
+    """
     examples_text = ""
     for i, example in enumerate(problem["examples"], 1):
         examples_text += f"\nExample {i}:\n"
@@ -275,13 +484,28 @@ def format_problem_for_editor(problem):
         if 'explanation' in example:
             examples_text += f"Explanation: {example['explanation']}\n"
 
-    return f'''"""
+    # Get starter code for the selected language
+    if "starter_code_by_language" in problem and language in problem["starter_code_by_language"]:
+        starter_code = problem["starter_code_by_language"][language]
+    else:
+        # Fallback to Python starter_code
+        starter_code = problem.get("starter_code", "")
+
+    # Format comment block based on language
+    if language == "python":
+        comment_start = '"""'
+        comment_end = '"""'
+    else:  # C++ or Java
+        comment_start = '/*'
+        comment_end = '*/'
+
+    return f'''{comment_start}
 LeetCode Problem: {problem['title']}
 Difficulty: {problem['difficulty']}
 
 {problem['description']}
 {examples_text}
-"""
+{comment_end}
 
-{problem['starter_code']}
+{starter_code}
 '''
